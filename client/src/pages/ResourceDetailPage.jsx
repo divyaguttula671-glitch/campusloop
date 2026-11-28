@@ -139,10 +139,12 @@ export const ResourceDetailPage = () => {
 
   const isOwner = user?._id && resource.owner?._id === user._id;
   const isAvailable = resource.availability === 'Available';
+  const FALLBACK_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400' fill='%23f1f5f9'%3E%3Crect width='800' height='400' fill='%23ecfdf5'/%3E%3Ccircle cx='400' cy='180' r='45' fill='%2310b981' opacity='0.2'/%3E%3Cpath d='M380 180h40M400 160v40' stroke='%23059669' stroke-width='4' stroke-linecap='round'/%3E%3Ctext x='50%25' y='260' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='20' fill='%23065f46'%3ECampusLoop Educational Resource%3C/text%3E%3C/svg%3E";
+
   const imageUrl =
     resource.images && resource.images.length > 0
       ? resource.images[0]
-      : 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&auto=format&fit=crop&q=80';
+      : FALLBACK_IMAGE;
 
   return (
     <div className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
@@ -188,9 +190,11 @@ export const ResourceDetailPage = () => {
                 src={imageUrl}
                 alt={resource.title}
                 className="w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+                crossOrigin="anonymous"
                 onError={(e) => {
                   e.target.onerror = null;
-                  e.target.src = 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&auto=format&fit=crop&q=80';
+                  e.target.src = FALLBACK_IMAGE;
                 }}
               />
               <div className="absolute top-4 left-4 flex flex-wrap gap-2">

@@ -578,6 +578,8 @@ export const DashboardPage = () => {
                         src={resource.images?.[0] || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600'}
                         alt={resource.title}
                         className="w-full h-full object-cover"
+                        referrerPolicy="no-referrer"
+                        crossOrigin="anonymous"
                       />
                       <div className="absolute top-2 left-2">
                         <TypeBadge type={resource.type} />
@@ -749,6 +751,8 @@ export const DashboardPage = () => {
                         src={res.images?.[0] || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600'}
                         alt={res.title}
                         className="w-full h-full object-cover"
+                        referrerPolicy="no-referrer"
+                        crossOrigin="anonymous"
                       />
                       <div className="absolute top-2 left-2">
                         <TypeBadge type={res.type} />

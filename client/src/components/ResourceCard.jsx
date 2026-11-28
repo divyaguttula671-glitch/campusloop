@@ -6,6 +6,8 @@ import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import toast from 'react-hot-toast';
 
+const FALLBACK_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300' fill='%23f1f5f9'%3E%3Crect width='400' height='300' fill='%23ecfdf5'/%3E%3Ccircle cx='200' cy='130' r='35' fill='%2310b981' opacity='0.2'/%3E%3Cpath d='M185 130h30M200 115v30' stroke='%23059669' stroke-width='3' stroke-linecap='round'/%3E%3Ctext x='50%25' y='190' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='15' fill='%23065f46'%3ECampusLoop Resource%3C/text%3E%3C/svg%3E";
+
 export const ResourceCard = ({ resource, onSaveToggle }) => {
   const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
@@ -41,7 +43,7 @@ export const ResourceCard = ({ resource, onSaveToggle }) => {
   const imageUrl =
     resource.images && resource.images.length > 0
       ? resource.images[0]
-      : 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&auto=format&fit=crop&q=80';
+      : FALLBACK_IMAGE;
 
   return (
     <div className="group bg-white rounded-2xl border border-slate-200/80 hover:border-emerald-300 transition-all duration-300 shadow-subtle hover:shadow-card-hover flex flex-col overflow-hidden relative">
@@ -52,9 +54,11 @@ export const ResourceCard = ({ resource, onSaveToggle }) => {
           alt={resource.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
           loading="lazy"
+          referrerPolicy="no-referrer"
+          crossOrigin="anonymous"
           onError={(e) => {
             e.target.onerror = null;
-            e.target.src = 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80';
+            e.target.src = FALLBACK_IMAGE;
           }}
         />
         
