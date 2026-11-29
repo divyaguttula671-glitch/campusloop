@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { BookOpen, LogIn, Lock, Mail, ShieldAlert, Sparkles } from 'lucide-react';
+import { BookOpen, LogIn, Lock, Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const loginSchema = z.object({
@@ -12,7 +12,7 @@ const loginSchema = z.object({
 });
 
 export const LoginPage = () => {
-  const { login, demoLogin } = useAuth();
+  const { login } = useAuth();
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
 
@@ -31,15 +31,6 @@ export const LoginPage = () => {
   const onSubmit = async (data) => {
     setSubmitting(true);
     const res = await login(data.email, data.password);
-    setSubmitting(false);
-    if (res?.success) {
-      navigate('/dashboard');
-    }
-  };
-
-  const handleDemoSignIn = async (role) => {
-    setSubmitting(true);
-    const res = await demoLogin(role);
     setSubmitting(false);
     if (res?.success) {
       navigate('/dashboard');
@@ -65,32 +56,6 @@ export const LoginPage = () => {
           <p className="text-xs text-slate-500 mt-1">
             Access your campus resources, requests, and peer messages
           </p>
-        </div>
-
-        {/* Demo Fast Login Box */}
-        <div className="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-4 text-xs">
-          <div className="flex items-center gap-1.5 font-bold text-emerald-800 mb-2">
-            <Sparkles className="w-4 h-4 text-emerald-600" />
-            <span>Fast Demo Sign-In (For Grading & Testing)</span>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              disabled={submitting}
-              onClick={() => handleDemoSignIn('student')}
-              className="py-2 px-3 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold rounded-xl transition text-center shadow-2xs"
-            >
-              Demo Student
-            </button>
-            <button
-              type="button"
-              disabled={submitting}
-              onClick={() => handleDemoSignIn('admin')}
-              className="py-2 px-3 bg-white hover:bg-emerald-100 text-slate-800 border border-slate-300 font-semibold rounded-xl transition text-center shadow-2xs"
-            >
-              Demo Admin
-            </button>
-          </div>
         </div>
 
         {/* Login Form */}
